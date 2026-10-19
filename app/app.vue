@@ -24,9 +24,12 @@ useSeoMeta({
 </script>
 
 <template>
-  <ClientOnly>
-    <vue-particles id="tsparticles" :options="options" />
-  </ClientOnly>
+  <!-- Keep the canvas out of document flow while the particles engine initializes. -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <ClientOnly>
+      <vue-particles id="tsparticles" :options="options" />
+    </ClientOnly>
+  </div>
   <LanguageSelector />
 
   <div class="mx-auto min-h-screen max-w-(--breakpoint-xl) px-6 py-12 font-sans md:px-12 md:py-20 lg:px-24 lg:py-0">
