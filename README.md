@@ -4,21 +4,8 @@ A bilingual personal portfolio and resume for Diego M. Rivera, built with Nuxt 4
 
 ## Requirements
 
-- Node.js
-- [pnpm](https://pnpm.io/)
-- `wkhtmltopdf` for exporting resumes as PDF
-
-Install the PDF export dependency on apt-based Linux distributions:
-
-```bash
-sudo apt install wkhtmltopdf
-```
-
-Confirm that it is available on your `PATH`:
-
-```bash
-wkhtmltopdf --version
-```
+- Node.js 22.12+, 24.11+, or 26+
+- [pnpm](https://pnpm.io/) 12
 
 ## Setup
 
@@ -63,7 +50,7 @@ Resume content is maintained separately for each supported language:
 - `resume-en.json` — English
 - `resume-es.json` — Spanish
 
-After updating either file, export its PDF with the corresponding command:
+From a fresh checkout, run `pnpm install` and then `pnpm export` to generate both PDFs. After updating either file, use the corresponding export command:
 
 ```bash
 # English: exported/resume-en.pdf
@@ -77,3 +64,7 @@ pnpm export
 ```
 
 Generated PDFs are written to `exported/`. This directory is generated locally and excluded from Git.
+
+HackMyResume generates the HTML with the Compact theme. Puppeteer downloads the matching Chrome for Testing browser during dependency installation, caches it for reuse, and downloads it again on export if it is missing. The initial download and any recovery require network access.
+
+PDF export requires a platform supported by [Chrome for Testing](https://pptr.dev/guides/system-requirements). Minimal Linux environments may lack native libraries such as NSS or require a host policy that allows Chromium's sandbox. See [Puppeteer's troubleshooting guide](https://pptr.dev/troubleshooting) for the library and sandbox requirements. Font availability may vary by platform because the theme uses system fonts.

@@ -1,8 +1,9 @@
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { dirname, join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import puppeteer from "puppeteer";
 
 const locale = process.argv[2];
 const supportedLocales = ["en", "es"];
@@ -44,8 +45,6 @@ const projectDirectory = dirname(scriptDirectory);
 const outputDirectory = join(projectDirectory, "exported");
 const resumePath = join(projectDirectory, `resume-${locale}.json`);
 const pdfPath = join(outputDirectory, `resume-${locale}.pdf`);
-const temporaryDirectory = mkdtempSync(join(tmpdir(), `portfolio-resume-${locale}-`));
-const htmlPath = join(temporaryDirectory, `resume-${locale}.html`);
 const resume = JSON.parse(readFileSync(resumePath, "utf8"));
 
 const escapeHtml = (value) =>
@@ -98,16 +97,62 @@ const languagesSection = `<hr>
   ).join(" &nbsp; | &nbsp; ")}</p>
 </section>`;
 
-const run = (command, args) => {
-  const result = spawnSync(command, args, {
+const require = createRequire(import.meta.url);
+
+const runLocalCli = (name, args) => {
+  const manifestPath = require.resolve(`${name}/package.json`);
+  const { bin } = require(manifestPath);
+  const cliPath = join(dirname(manifestPath), typeof bin === "string" ? bin : bin[name]);
+  const result = spawnSync(process.execPath, [cliPath, ...args], {
     cwd: projectDirectory,
     stdio: "inherit",
-    env: { ...process.env, QT_QPA_PLATFORM: "offscreen" },
   });
 
   if (result.error) throw result.error;
   if (result.status !== 0) {
-    throw new Error(`${command} exited with status ${result.status ?? "unknown"}`);
+    throw new Error(`${name} exited with status ${result.status ?? result.signal}`);
+  }
+};
+
+const launchBrowser = async () => {
+  const options = { browser: "chrome", headless: true };
+  try {
+    const executablePath = await puppeteer.executablePath(options);
+    if (!existsSync(executablePath)) {
+      console.log("Downloading Puppeteer's managed Chromium browser...");
+      runLocalCli("puppeteer", ["browsers", "install", "chrome@pinned"]);
+      if (!existsSync(executablePath)) {
+        throw new Error(`Browser executable is missing at ${executablePath}`);
+      }
+    }
+  } catch (error) {
+    throw new Error(
+      `Could not provision Chromium. Check that this platform is supported, the browser download is reachable, and the Puppeteer cache is writable. ${error.message}`,
+    );
+  }
+
+  try {
+    return await puppeteer.launch(options);
+  } catch (error) {
+    throw new Error(
+      `Could not launch Chromium. Check native library and sandbox requirements at https://pptr.dev/troubleshooting. ${error.message}`,
+    );
+  }
+};
+
+const renderPdf = async (htmlPath) => {
+  const browser = await launchBrowser();
+  try {
+    const page = await browser.newPage();
+    await page.emulateMediaType("print");
+    await page.goto(pathToFileURL(htmlPath).href, { waitUntil: ["load", "networkidle0"] });
+    return await page.pdf({
+      preferCSSPageSize: true,
+      printBackground: true,
+      waitForFonts: true,
+    });
+  } finally {
+    await browser.close();
   }
 };
 
@@ -157,10 +202,14 @@ const localizeThemeHtml = (html) => {
   return localizedHtml;
 };
 
-mkdirSync(outputDirectory, { recursive: true });
+let temporaryDirectory;
 
 try {
-  run("hackmyresume", ["build", resumePath, "TO", htmlPath, "--theme", "compact"]);
+  mkdirSync(outputDirectory, { recursive: true });
+  temporaryDirectory = mkdtempSync(join(outputDirectory, `.resume-${locale}-`));
+  const htmlPath = join(temporaryDirectory, `resume-${locale}.html`);
+  const temporaryPdfPath = join(temporaryDirectory, `resume-${locale}.pdf`);
+  runLocalCli("hackmyresume", ["build", resumePath, "TO", htmlPath, "--theme", "compact"]);
 
   const html = localizeThemeHtml(readFileSync(htmlPath, "utf8"))
     .replace(/—|&mdash;|&#0*8212;|&#x0*2014;/gi, "-")
@@ -179,32 +228,38 @@ try {
           background: #fff !important;
           color: #111 !important;
         }
+        html { print-color-adjust: exact; }
         body, main, section, header, ul, p, li, table, td {
-          font-size: 13px;
+          font-size: 12px;
         }
-        body { line-height: 1.3; }
+        body { line-height: 1.25; }
         h1 { font-size: 17px; }
         h2, h3 { font-size: 13px; }
+        hr, section > header { break-after: avoid; }
         span.keywords { font-size: 10.5px; }
         main { padding: 0; max-width: none; }
-        section { margin-top: 0.75em; }
-        section > div { margin-bottom: 0.75em; }
+        section { margin-top: 0.55em; }
+        section > div { margin-bottom: 0.65em; }
         h3 { margin-top: 0.7em; }
-        li { line-height: 1.3; }
         #employment > div, #projects > div, #education > div {
           page-break-inside: avoid;
         }
+        #courses, #languages { break-inside: avoid; }
         #profiles p, #languages p { text-align: left; }
       </style>
     </head>`,
     );
 
   writeFileSync(htmlPath, html);
-  run("wkhtmltopdf", ["--enable-local-file-access", htmlPath, pdfPath]);
+  const pdf = await renderPdf(htmlPath);
+  writeFileSync(temporaryPdfPath, pdf);
+  renameSync(temporaryPdfPath, pdfPath);
   console.log(`Generated ${pdfPath}`);
 } catch (error) {
-  console.error(error instanceof Error ? error.message : error);
+  console.error(`Could not export the ${locale} resume to ${pdfPath}. ${error.message}`);
   process.exitCode = 1;
 } finally {
-  rmSync(temporaryDirectory, { recursive: true, force: true });
+  if (temporaryDirectory) {
+    rmSync(temporaryDirectory, { recursive: true, force: true, maxRetries: 3 });
+  }
 }
