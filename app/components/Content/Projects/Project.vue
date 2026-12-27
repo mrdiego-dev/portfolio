@@ -28,28 +28,24 @@ defineProps<{
 
 <template>
   <div
-    class="bg-charcoal-gray/40 hover:bg-charcoal-gray/60 p-5 rounded-lg mb-10 cursor-pointer"
+    class="bg-charcoal-gray/40 hover:bg-charcoal-gray/60 mb-10 cursor-pointer rounded-lg p-5"
     aria-label="click to view more"
     @click="openModal"
   >
-    <div class="flex flex-col md:flex-row items-start">
-      <img
-        :src="image"
-        alt="Project image"
-        class="w-full md:w-1/3 md:mr-4 object-contain max-h-64 rounded-md mb-4 md:mb-0"
-      />
+    <div class="flex flex-col items-start md:flex-row">
+      <img :src="image" alt="Project image" class="mb-4 max-h-64 w-full rounded-md object-contain md:mr-4 md:mb-0 md:w-1/3" />
       <div class="md:w-2/3">
-        <h2 class="text-xl font-bold mb-2 flex justify-between">
+        <h2 class="mb-2 flex justify-between text-xl font-bold">
           {{ t(`projects.${index}.title`) }}
-          <ArrowUpRightIcon class="h-5 w-5 text-light-gray hover:text-white" />
+          <ArrowUpRightIcon class="text-light-gray h-5 w-5 hover:text-white" />
         </h2>
         <p class="text-light-gray">
           {{ t(`projects.${index}.description`) }}
         </p>
 
-        <div class="flex flex-wrap gap-2 mt-3">
+        <div class="mt-3 flex flex-wrap gap-2">
           <div
-            class="flex items-center rounded-full bg-dark-turquoise/70 px-2 py-1 text-xs font-medium leading-4 text-light-gray"
+            class="bg-dark-turquoise/70 text-light-gray flex items-center rounded-full px-2 py-1 text-xs leading-4 font-medium"
             v-for="(tech, tIndex) in stack"
           >
             {{ t(`projects.${index}.stack.${tIndex}`) }}
@@ -85,33 +81,25 @@ defineProps<{
             leave-to="opacity-0 scale-95"
           >
             <DialogPanel
-              class="w-full max-w-4xl transform overflow-hidden rounded-2xl bg-turquoise p-6 text-left align-middle shadow-xl transition-all"
+              class="bg-turquoise w-full max-w-4xl transform overflow-hidden rounded-2xl p-6 text-left align-middle shadow-xl transition-all"
             >
-              <DialogTitle as="h3" class="text-lg font-bold leading-6 text-charcoal-gray flex flex-row justify-end">
-                <button
-                  type="button"
-                  class="text-dark-turquoise hover:text-teal-blue focus:outline-none"
-                  @click="closeModal"
-                >
+              <DialogTitle as="h3" class="text-charcoal-gray flex flex-row justify-end text-lg leading-6 font-bold">
+                <button type="button" class="text-dark-turquoise hover:text-teal-blue focus:outline-none" @click="closeModal">
                   <span class="sr-only">Close</span>
                   <XMarkIcon class="mr-1 h-6 w-6" aria-hidden="true" />
                 </button>
               </DialogTitle>
 
-              <div class="mt-2 flex flex-col md:flex-row items-start">
-                <img
-                  :src="image"
-                  alt="Project image"
-                  class="w-full md:w-2/3 md:mr-4 object-contain rounded-md mb-4 md:mb-0"
-                />
+              <div class="mt-2 flex flex-col items-start md:flex-row">
+                <img :src="image" alt="Project image" class="mb-4 w-full rounded-md object-contain md:mr-4 md:mb-0 md:w-2/3" />
 
-                <div class="md:w-1/3 text-charcoal-gray">
-                  <h2 class="text-xl font-bold mb-2">{{ t(`projects.${index}.title`) }}</h2>
-                  <div class="flex flex-wrap gap-3 items-center mb-4">
+                <div class="text-charcoal-gray md:w-1/3">
+                  <h2 class="mb-2 text-xl font-bold">{{ t(`projects.${index}.title`) }}</h2>
+                  <div class="mb-4 flex flex-wrap items-center gap-3">
                     <a
                       v-for="repository in repositories"
                       :key="repository.url"
-                      class="inline-flex items-center gap-1 text-dark-turquoise hover:text-teal-blue"
+                      class="text-dark-turquoise hover:text-teal-blue inline-flex items-center gap-1"
                       :href="repository.url"
                       target="_blank"
                       rel="noopener noreferrer"
@@ -134,9 +122,9 @@ defineProps<{
                     </a>
                   </div>
 
-                  <div class="flex flex-wrap gap-2 mt-3 mb-3">
+                  <div class="mt-3 mb-3 flex flex-wrap gap-2">
                     <div
-                      class="flex items-center rounded-full bg-teal-blue/90 px-2 py-1 text-xs font-medium leading-4 text-light-gray"
+                      class="bg-teal-blue/90 text-light-gray flex items-center rounded-full px-2 py-1 text-xs leading-4 font-medium"
                       v-for="(tech, tIndex) in stack"
                     >
                       {{ t(`projects.${index}.stack.${tIndex}`) }}
@@ -149,7 +137,7 @@ defineProps<{
                 </div>
               </div>
 
-              <div class="mt-4 text-charcoal-gray">
+              <div class="text-charcoal-gray mt-4">
                 <p>{{ t(`projects.${index}.details`) }}</p>
               </div>
             </DialogPanel>

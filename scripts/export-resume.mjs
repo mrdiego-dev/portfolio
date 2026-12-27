@@ -48,12 +48,7 @@ const pdfPath = join(outputDirectory, `resume-${locale}.pdf`);
 const resume = JSON.parse(readFileSync(resumePath, "utf8"));
 
 const escapeHtml = (value) =>
-  String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
+  String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 
 const formatDate = (value) => {
   const match = /^(\d{4})-(\d{2})(?:-\d{2})?$/.exec(value);
@@ -76,25 +71,31 @@ const sectionHeader = (title) => `<header><h2>${escapeHtml(title)}</h2></header>
 const profilesSection = `<hr>
 <section id="profiles">
   ${sectionHeader(labels.profiles)}
-  <p>${resume.social.map(({ network, url }) =>
-    `<strong>${escapeHtml(network)}:</strong> <a href="${escapeHtml(url)}">${escapeHtml(url.replace(/^https?:\/\/(www\.)?/, ""))}</a>`
-  ).join(" &nbsp; | &nbsp; ")}</p>
+  <p>${resume.social
+    .map(
+      ({ network, url }) =>
+        `<strong>${escapeHtml(network)}:</strong> <a href="${escapeHtml(url)}">${escapeHtml(url.replace(/^https?:\/\/(www\.)?/, ""))}</a>`,
+    )
+    .join(" &nbsp; | &nbsp; ")}</p>
 </section>`;
 
 const coursesSection = `<hr>
 <section id="courses">
   ${sectionHeader(labels.courses)}
-  <ul>${resume.courses.map(({ name, provider, date }) =>
-    `<li><strong>${escapeHtml(name)}</strong> - ${escapeHtml(provider)} (${escapeHtml(formatDate(date))})</li>`
-  ).join("")}</ul>
+  <ul>${resume.courses
+    .map(
+      ({ name, provider, date }) =>
+        `<li><strong>${escapeHtml(name)}</strong> - ${escapeHtml(provider)} (${escapeHtml(formatDate(date))})</li>`,
+    )
+    .join("")}</ul>
 </section>`;
 
 const languagesSection = `<hr>
 <section id="languages">
   ${sectionHeader(labels.languages)}
-  <p>${resume.languages.map(({ language, level }) =>
-    `<strong>${escapeHtml(language)}:</strong> ${escapeHtml(level)}`
-  ).join(" &nbsp; | &nbsp; ")}</p>
+  <p>${resume.languages
+    .map(({ language, level }) => `<strong>${escapeHtml(language)}:</strong> ${escapeHtml(level)}`)
+    .join(" &nbsp; | &nbsp; ")}</p>
 </section>`;
 
 const require = createRequire(import.meta.url);
@@ -166,10 +167,7 @@ const localizeThemeHtml = (html) => {
 
   let localizedHtml = html;
   for (const [english, localized] of Object.entries(headings)) {
-    localizedHtml = localizedHtml.replace(
-      `<h2>${english}</h2>`,
-      `<h2>${escapeHtml(localized)}</h2>`,
-    );
+    localizedHtml = localizedHtml.replace(`<h2>${english}</h2>`, `<h2>${escapeHtml(localized)}</h2>`);
   }
 
   localizedHtml = localizedHtml
@@ -193,10 +191,7 @@ const localizeThemeHtml = (html) => {
       Dec: "Dic",
     };
 
-    localizedHtml = localizedHtml.replace(
-      /\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g,
-      (month) => monthNames[month],
-    );
+    localizedHtml = localizedHtml.replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g, (month) => monthNames[month]);
   }
 
   return localizedHtml;
@@ -213,10 +208,7 @@ try {
 
   const html = localizeThemeHtml(readFileSync(htmlPath, "utf8"))
     .replace(/—|&mdash;|&#0*8212;|&#x0*2014;/gi, "-")
-    .replace(
-      '<hr>\n            <section id="skills">',
-      `${profilesSection}\n            <hr>\n            <section id="skills">`,
-    )
+    .replace('<hr>\n            <section id="skills">', `${profilesSection}\n            <hr>\n            <section id="skills">`)
     .replace("</main>", `${coursesSection}\n${languagesSection}\n</main>`)
     .replace(/\b\d{4}-\d{2}(?:-\d{2})?\b/g, formatDate)
     .replace(/<link[^>]+font-awesome[^>]*>\s*/i, "")

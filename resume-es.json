@@ -42,16 +42,7 @@
           "Implementación de interfaces responsivas y accesibles de acuerdo con los requisitos de la ADA y las buenas prácticas de accesibilidad web.",
           "Mejora de la calidad frontend mediante SEO, HTML semántico, optimización del rendimiento y experiencias consistentes en computadoras y dispositivos móviles."
         ],
-        "keywords": [
-          "Vue.js",
-          "Nuxt",
-          "TypeScript",
-          "JavaScript",
-          "HTML",
-          "SCSS",
-          "Accesibilidad",
-          "SEO"
-        ]
+        "keywords": ["Vue.js", "Nuxt", "TypeScript", "JavaScript", "HTML", "SCSS", "Accesibilidad", "SEO"]
       },
       {
         "employer": "Banco Industrial",
@@ -65,15 +56,7 @@
           "Integración y configuración de Storybook para documentar y probar visualmente los componentes de interfaz.",
           "Mejora de la experiencia de desarrollo y la consistencia mediante una mejor documentación y guías de uso de los componentes."
         ],
-        "keywords": [
-          "Angular",
-          "Jest",
-          "JavaScript",
-          "TypeScript",
-          "CSS",
-          "Git",
-          "Tailwind"
-        ]
+        "keywords": ["Angular", "Jest", "JavaScript", "TypeScript", "CSS", "Git", "Tailwind"]
       },
       {
         "employer": "Wird",
@@ -142,18 +125,7 @@
         "Liderazgo del desarrollo de una aplicación web para agilizar el control de órdenes de producción y materiales.",
         "Contenerización de la aplicación con Docker y preparación de su despliegue en DigitalOcean."
       ],
-      "keywords": [
-        "Vue.js",
-        "Laravel",
-        "JavaScript",
-        "PHP",
-        "CSS",
-        "MySQL",
-        "Git",
-        "GitHub",
-        "DigitalOcean",
-        "Docker"
-      ]
+      "keywords": ["Vue.js", "Laravel", "JavaScript", "PHP", "CSS", "MySQL", "Git", "GitHub", "DigitalOcean", "Docker"]
     }
   ],
   "education": {
@@ -175,47 +147,15 @@
     "sets": [
       {
         "name": "Frontend",
-        "skills": [
-          "Vue.js",
-          "Nuxt",
-          "React.js",
-          "Next.js",
-          "Angular",
-          "TypeScript",
-          "JavaScript",
-          "HTML",
-          "CSS",
-          "SCSS",
-          "Tailwind"
-        ]
+        "skills": ["Vue.js", "Nuxt", "React.js", "Next.js", "Angular", "TypeScript", "JavaScript", "HTML", "CSS", "SCSS", "Tailwind"]
       },
       {
         "name": "Backend y datos",
-        "skills": [
-          "Laravel",
-          "PHP",
-          "Kotlin",
-          "MySQL",
-          "Redis",
-          "Node.js",
-          "Fastify",
-          "Airtable"
-        ]
+        "skills": ["Laravel", "PHP", "Kotlin", "MySQL", "Redis", "Node.js", "Fastify", "Airtable"]
       },
       {
         "name": "Herramientas y prácticas",
-        "skills": [
-          "Git",
-          "Docker",
-          "Kubernetes",
-          "Webpack",
-          "Vite",
-          "Storybook",
-          "Jest",
-          "CI/CD",
-          "Accesibilidad",
-          "SEO"
-        ]
+        "skills": ["Git", "Docker", "Kubernetes", "Webpack", "Vite", "Storybook", "Jest", "CI/CD", "Accesibilidad", "SEO"]
       }
     ]
   },

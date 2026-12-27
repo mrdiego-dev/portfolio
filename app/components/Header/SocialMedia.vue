@@ -3,8 +3,8 @@ import { socialMedia } from "@/constants";
 </script>
 
 <template>
-  <ul class="ml-1 mt-8 flex items-center" aria-label="Social media">
-    <li class="mr-5 text-xs shrink-0" v-for="media in socialMedia">
+  <ul class="mt-8 ml-1 flex items-center" aria-label="Social media">
+    <li class="mr-5 shrink-0 text-xs" v-for="media in socialMedia">
       <a
         class="block hover:text-slate-200"
         :href="media.link"

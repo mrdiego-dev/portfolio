@@ -16,8 +16,7 @@ export const projects = [
   },
   {
     title: "Company App",
-    description:
-      "Una aplicación de empresa construida con Vue.js 3 y Laravel con permisos granulados y localizacion con i18n.",
+    description: "Una aplicación de empresa construida con Vue.js 3 y Laravel con permisos granulados y localizacion con i18n.",
     details:
       "Esta es una aplicación full-stack que se hizo para gestionar las órdenes de producción y los materiales de una empresa. Utiliza Element Plus para la interfaz de usuario, Laravel para el backend y MySQL para la base de datos. Se desplegó en DigitalOcean con CI/CD.",
   },

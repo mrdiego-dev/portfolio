@@ -34,36 +34,32 @@ const dateRange = computed(() => {
 </script>
 
 <template>
-  <li class="mb-10 ms-4">
+  <li class="ms-4 mb-10">
     <div
-      class="absolute w-3 h-3 bg-gray-200 rounded-full mt-1.5 -start-1.5 border border-white dark:border-gray-900 dark:bg-gray-700"
+      class="absolute -start-1.5 mt-1.5 h-3 w-3 rounded-full border border-white bg-gray-200 dark:border-gray-900 dark:bg-gray-700"
     ></div>
 
-    <time class="mb-1 text-sm font-normal leading-none text-light-gray">
+    <time class="text-light-gray mb-1 text-sm leading-none font-normal">
       {{ dateRange }}
     </time>
 
     <h3 class="text-lg">
-      <span class="font-semibold text-turquoise">{{ job.employer }}</span>
+      <span class="text-turquoise font-semibold">{{ job.employer }}</span>
       -
       <span>{{ job.position }}</span>
     </h3>
 
-    <ul class="mt-2 list-disc ml-4 list-outside">
-      <li
-        v-for="achievement in job.highlights"
-        :key="achievement"
-        class="text-gray-400 text-justify"
-      >
+    <ul class="mt-2 ml-4 list-outside list-disc">
+      <li v-for="achievement in job.highlights" :key="achievement" class="text-justify text-gray-400">
         {{ achievement }}
       </li>
     </ul>
 
-    <div class="flex flex-wrap gap-2 mt-3">
+    <div class="mt-3 flex flex-wrap gap-2">
       <div
         v-for="technology in job.keywords"
         :key="technology"
-        class="flex items-center rounded-full bg-dark-turquoise/70 px-2 py-1 text-xs font-medium leading-4 text-light-gray"
+        class="bg-dark-turquoise/70 text-light-gray flex items-center rounded-full px-2 py-1 text-xs leading-4 font-medium"
       >
         {{ technology }}
       </div>

@@ -12,21 +12,14 @@ const resumes = {
   es: resumeEs,
 } satisfies Record<ResumeLocale, Resume>;
 
-const activeLocale = computed<ResumeLocale>(() =>
-  locale.value === "es" ? "es" : "en",
-);
+const activeLocale = computed<ResumeLocale>(() => (locale.value === "es" ? "es" : "en"));
 const jobs = computed(() => resumes[activeLocale.value].employment.history);
 </script>
 
 <template>
   <Section id="experience" :title="t('header.nav.experience')">
-    <ol class="relative border-s border-charcoal-gray">
-      <JobPosition
-        v-for="job in jobs"
-        :key="`${job.employer}-${job.start}`"
-        :job="job"
-        :locale="activeLocale"
-      />
+    <ol class="border-charcoal-gray relative border-s">
+      <JobPosition v-for="job in jobs" :key="`${job.employer}-${job.start}`" :job="job" :locale="activeLocale" />
     </ol>
   </Section>
 </template>

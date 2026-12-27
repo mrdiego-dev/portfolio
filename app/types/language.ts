@@ -1,5 +1,5 @@
 export interface ILanguage {
-  name: string
-  value: string
-  icon: any
+  name: string;
+  value: string;
+  icon: any;
 }
