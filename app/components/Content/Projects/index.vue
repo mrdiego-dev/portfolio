@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import Section from "../Section.vue";
-import Project from "./Project.vue";
-import { projects } from "@@/i18n/en/projects";
+  import Section from "../Section.vue";
+  import Project from "./Project.vue";
+  import { projects } from "@@/i18n/en/projects";
 </script>
 
 <template>

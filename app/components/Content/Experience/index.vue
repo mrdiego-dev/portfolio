@@ -1,19 +1,19 @@
 <script setup lang="ts">
-import resumeEn from "@@/resume-en.json";
-import resumeEs from "@@/resume-es.json";
-import type { Resume, ResumeLocale } from "@/types/resume";
-import Section from "../Section.vue";
-import JobPosition from "./JobPosition.vue";
+  import resumeEn from "@@/resume-en.json";
+  import resumeEs from "@@/resume-es.json";
+  import type { Resume, ResumeLocale } from "@/types/resume";
+  import Section from "../Section.vue";
+  import JobPosition from "./JobPosition.vue";
 
-const { locale, t } = useI18n();
+  const { locale, t } = useI18n();
 
-const resumes = {
-  en: resumeEn,
-  es: resumeEs,
-} satisfies Record<ResumeLocale, Resume>;
+  const resumes = {
+    en: resumeEn,
+    es: resumeEs,
+  } satisfies Record<ResumeLocale, Resume>;
 
-const activeLocale = computed<ResumeLocale>(() => (locale.value === "es" ? "es" : "en"));
-const jobs = computed(() => resumes[activeLocale.value].employment.history);
+  const activeLocale = computed<ResumeLocale>(() => (locale.value === "es" ? "es" : "en"));
+  const jobs = computed(() => resumes[activeLocale.value].employment.history);
 </script>
 
 <template>

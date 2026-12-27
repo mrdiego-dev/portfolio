@@ -14,8 +14,8 @@
 </template>
 
 <script setup lang="ts">
-defineProps({
-  id: { type: String, required: true },
-  title: { type: String, required: true },
-});
+  defineProps({
+    id: { type: String, required: true },
+    title: { type: String, required: true },
+  });
 </script>

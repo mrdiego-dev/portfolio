@@ -23,46 +23,46 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from "vue";
-import { useI18n } from "vue-i18n";
-const { t } = useI18n();
-import { navigation } from "@/constants";
+  import { ref, onMounted } from "vue";
+  import { useI18n } from "vue-i18n";
+  const { t } = useI18n();
+  import { navigation } from "@/constants";
 
-const activeLink = ref("#about");
+  const activeLink = ref("#about");
 
-const setActive = (targetId: string) => {
-  activeLink.value = targetId;
-};
+  const setActive = (targetId: string) => {
+    activeLink.value = targetId;
+  };
 
-const handleScroll = () => {
-  const scrollThreshold = 100;
-  const scrollPosition = window.scrollY;
+  const handleScroll = () => {
+    const scrollThreshold = 100;
+    const scrollPosition = window.scrollY;
 
-  navigation.forEach((item) => {
-    const targetElement = document.querySelector(item.href) as HTMLElement;
+    navigation.forEach((item) => {
+      const targetElement = document.querySelector(item.href) as HTMLElement;
 
-    if (targetElement) {
-      const targetPosition = targetElement.offsetTop;
-      if (Math.abs(scrollPosition - targetPosition) < scrollThreshold) {
-        activeLink.value = item.href;
+      if (targetElement) {
+        const targetPosition = targetElement.offsetTop;
+        if (Math.abs(scrollPosition - targetPosition) < scrollThreshold) {
+          activeLink.value = item.href;
+        }
       }
-    }
-  });
-};
+    });
+  };
 
-onMounted(() => {
-  window.addEventListener("scroll", handleScroll);
-});
+  onMounted(() => {
+    window.addEventListener("scroll", handleScroll);
+  });
 </script>
 
 <style scoped lang="scss">
-.active {
-  .nav-indicator {
-    width: 4rem;
-    background-color: white;
+  .active {
+    .nav-indicator {
+      width: 4rem;
+      background-color: white;
+    }
+    .nav-text {
+      color: white;
+    }
   }
-  .nav-text {
-    color: white;
-  }
-}
 </style>

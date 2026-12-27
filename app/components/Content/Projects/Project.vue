@@ -1,29 +1,29 @@
 <script setup lang="ts">
-import { TransitionRoot, TransitionChild, Dialog, DialogPanel, DialogTitle } from "@headlessui/vue";
-import { XMarkIcon, ArrowUpRightIcon, LinkIcon } from "@heroicons/vue/20/solid";
-import GitHub from "@/assets/icons/GitHub.vue";
-const { t } = useI18n();
+  import { TransitionRoot, TransitionChild, Dialog, DialogPanel, DialogTitle } from "@headlessui/vue";
+  import { XMarkIcon, ArrowUpRightIcon, LinkIcon } from "@heroicons/vue/20/solid";
+  import GitHub from "@/assets/icons/GitHub.vue";
+  const { t } = useI18n();
 
-const isOpen = ref(false);
+  const isOpen = ref(false);
 
-interface Repository {
-  label: string;
-  url: string;
-}
+  interface Repository {
+    label: string;
+    url: string;
+  }
 
-function closeModal() {
-  isOpen.value = false;
-}
-function openModal() {
-  isOpen.value = true;
-}
+  function closeModal() {
+    isOpen.value = false;
+  }
+  function openModal() {
+    isOpen.value = true;
+  }
 
-defineProps<{
-  stack: string[];
-  image?: string;
-  index: number;
-  repositories?: Repository[];
-}>();
+  defineProps<{
+    stack: string[];
+    image?: string;
+    index: number;
+    repositories?: Repository[];
+  }>();
 </script>
 
 <template>

@@ -1,36 +1,36 @@
 <script setup lang="ts">
-import type { ResumeJob, ResumeLocale } from "@/types/resume";
+  import type { ResumeJob, ResumeLocale } from "@/types/resume";
 
-const props = defineProps<{
-  job: ResumeJob;
-  locale: ResumeLocale;
-}>();
+  const props = defineProps<{
+    job: ResumeJob;
+    locale: ResumeLocale;
+  }>();
 
-const presentLabels: Record<ResumeLocale, string> = {
-  en: "Present",
-  es: "Actual",
-};
+  const presentLabels: Record<ResumeLocale, string> = {
+    en: "Present",
+    es: "Actual",
+  };
 
-const formatDate = (value?: string) => {
-  if (!value) return presentLabels[props.locale];
-  if (/^\d{4}$/.test(value)) return value;
+  const formatDate = (value?: string) => {
+    if (!value) return presentLabels[props.locale];
+    if (/^\d{4}$/.test(value)) return value;
 
-  const match = /^(\d{4})-(\d{2})$/.exec(value);
-  if (!match) return value;
+    const match = /^(\d{4})-(\d{2})$/.exec(value);
+    if (!match) return value;
 
-  const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, 1));
-  const formattedDate = new Intl.DateTimeFormat(props.locale, {
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(date);
+    const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, 1));
+    const formattedDate = new Intl.DateTimeFormat(props.locale, {
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC",
+    }).format(date);
 
-  return formattedDate.charAt(0).toUpperCase() + formattedDate.slice(1);
-};
+    return formattedDate.charAt(0).toUpperCase() + formattedDate.slice(1);
+  };
 
-const dateRange = computed(() => {
-  return `${formatDate(props.job.start)} - ${formatDate(props.job.end)}`;
-});
+  const dateRange = computed(() => {
+    return `${formatDate(props.job.start)} - ${formatDate(props.job.end)}`;
+  });
 </script>
 
 <template>
