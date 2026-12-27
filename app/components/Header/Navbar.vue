@@ -55,14 +55,12 @@
   });
 </script>
 
-<style scoped lang="scss">
-  .active {
-    .nav-indicator {
-      width: 4rem;
-      background-color: white;
-    }
-    .nav-text {
-      color: white;
-    }
+<style scoped>
+  .active .nav-indicator {
+    width: 4rem;
+    background-color: white;
+  }
+  .active .nav-text {
+    color: white;
   }
 </style>

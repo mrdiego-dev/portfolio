@@ -57,7 +57,7 @@ export const projects: Project[] = [
       "This website is built with Nuxt 3 and styled with Tailwind CSS, combining the power of a reactive framework with a utility-first CSS framework.",
     details: "It have i18n for the Localization fully responsive and accesible and it was deployed using DigitalOcean App Platform.",
 
-    stack: ["Nuxt", "Vue.js", "Typescript", "SCSS", "Tailwind", "Vite", "i18n"],
+    stack: ["Nuxt", "Vue.js", "Typescript", "Tailwind", "Vite", "i18n"],
     repositories: [{ label: "GitHub", url: "https://github.com/DiegoMMR/portfolio" }],
     image: "/img/portfolio.png",
   },
